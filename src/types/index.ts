@@ -63,9 +63,12 @@ export type SiteConfigType = {
 };
 
 export type PlayersProps = {
+  providerId?: string;
   title: string;
   source: `https://${string}`;
+  language?: "original" | "es_latino" | "es_es";
   idioma?: string;
+  playbackMode?: "iframe" | "direct";
   recommended?: boolean;
   fast?: boolean;
   ads?: boolean;
