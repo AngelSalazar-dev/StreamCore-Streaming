@@ -2,7 +2,7 @@
 
 ## Phase 1: Provider foundation
 
-- [ ] Task 1: Define the normalized provider contract and registry
+- [x] Task 1: Define the normalized provider contract and registry
   - Acceptance: movie and TV builders return typed provider definitions with
     language, priority, media type, playback mode, and URL builder metadata.
   - Verification: focused type/build check and representative URL assertions.
