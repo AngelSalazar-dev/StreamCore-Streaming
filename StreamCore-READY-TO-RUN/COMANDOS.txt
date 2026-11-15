@@ -1,0 +1,26 @@
+STREAMCORE - SOLO 3 COMANDOS
+
+1. Descomprime este ZIP DENTRO de la carpeta raiz de tu repo StreamCore-Streaming (que se fusione con src/, etc)
+   - En Windows: arrastrar y reemplazar
+   - En Mac/Linux: cp -r StreamCore-READY-TO-RUN/* tu-proyecto/
+
+2. Abre terminal en la raiz de tu repo y ejecuta:
+
+   bun run build
+   npx cap add android
+   npx cap sync android
+
+3. Abre Android Studio:
+
+   npx cap open android
+
+   Y dale RUN ▶️
+
+Para generar AAB para Play Store:
+   cd android && ./gradlew bundleRelease
+   El AAB queda en android/app/build/outputs/bundle/release/app-release.aab
+
+Si algo falla, ejecuta:
+   chmod +x SETUP-ANDROID.sh
+   ./SETUP-ANDROID.sh
+   Este script hace TODO automatico.

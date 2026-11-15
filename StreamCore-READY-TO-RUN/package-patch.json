@@ -1,0 +1,24 @@
+{
+  "scripts_patch": {
+    "cap:build": "next build",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android",
+    "android": "next build && cap sync android && cap open android",
+    "android:build": "next build && cap sync android",
+    "android:release": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies_to_add": {
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/preferences": "^6.0.1",
+    "@capacitor/browser": "^6.0.0",
+    "@capacitor/haptics": "^6.0.0"
+  },
+  "devDependencies_to_add": {
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/assets": "^3.0.4"
+  }
+}
