@@ -113,6 +113,8 @@ const LibraryList = () => {
 
   const confirmClearWatchlist = () => {
     startTransition(() => {
+      // /library never renders the anime tab (no ?content=anime there); anime rows don't exist, clear nothing
+      if (content === "anime") return;
       clearWatchlistMutation.mutate(content);
     });
   };

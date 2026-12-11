@@ -41,7 +41,8 @@ const SearchList = () => {
       enabled: triggered,
       queryKey: ["search-list", content, submittedSearchQuery],
       queryFn: ({ pageParam: page }) =>
-        fetchData({ page, type: content, query: submittedSearchQuery }),
+        // anime has no TMDB search endpoint; Japanese animation is searched as TV
+        fetchData({ page, type: content === "anime" ? "tv" : content, query: submittedSearchQuery }),
       initialPageParam: 1,
       getNextPageParam: (lastPage) =>
         lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined,

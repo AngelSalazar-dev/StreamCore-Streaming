@@ -10,7 +10,7 @@ const DiscoverFilters = () => {
 
   return (
     <div className="flex w-full flex-wrap justify-center gap-3">
-      <ContentTypeSelection className="mb-5 justify-center" />
+      <ContentTypeSelection showAnime className="mb-5 justify-center" />
       <div className="flex w-full flex-wrap justify-center gap-3">
         <Select
           disallowEmptySelection
@@ -31,7 +31,8 @@ const DiscoverFilters = () => {
           })}
         </Select>
         <GenresSelect
-          type={content}
+          // anime has no dedicated genre list; the TV list includes Animation (16)
+          type={content === "anime" ? "tv" : content}
           selectedKeys={genres}
           onGenreChange={(genres) => {
             setGenres(genres);

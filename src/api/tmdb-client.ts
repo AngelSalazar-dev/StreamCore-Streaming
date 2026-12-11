@@ -65,6 +65,9 @@ export const tmdb = {
       get("discover/tv", {
         page: options?.page,
         with_genres: options?.with_genres,
+        sort_by: options?.sort_by,
+        with_original_language: options?.with_original_language,
+        "vote_count.gte": options?.["vote_count.gte"],
       })) as TMDB["discover"]["tvShow"],
   },
   search: {

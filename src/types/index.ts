@@ -2,6 +2,9 @@ import { Movie, TV } from "tmdb-ts/dist/types";
 
 export type ContentType = "movie" | "tv";
 
+/** Discover-only filter value; anime items are TMDB TV results, so downstream (watchlist, history) stays movie|tv */
+export type DiscoverContentType = ContentType | "anime";
+
 export type Params<T> = {
   params: Promise<T>;
 };
@@ -52,6 +55,7 @@ export type SiteConfigType = {
   queryLists: {
     movies: QueryList<Movie>[];
     tvShows: QueryList<TV>[];
+    anime: QueryList<TV>[];
   };
   themes: {
     name: "light" | "dark" | "system";

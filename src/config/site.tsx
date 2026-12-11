@@ -4,13 +4,7 @@ import { BiSearchAlt2, BiSolidSearchAlt2 } from "react-icons/bi";
 import { GoHomeFill, GoHome } from "react-icons/go";
 import { HiComputerDesktop } from "react-icons/hi2";
 import { IoIosSunny } from "react-icons/io";
-import {
-  IoCompass,
-  IoCompassOutline,
-  IoInformationCircle,
-  IoInformationCircleOutline,
-  IoMoon,
-} from "react-icons/io5";
+import { IoCompass, IoCompassOutline, IoInformationCircle, IoInformationCircleOutline, IoMoon } from "react-icons/io5";
 import { TbFolder, TbFolderFilled } from "react-icons/tb";
 import { FaAndroid } from "react-icons/fa6";
 
@@ -117,20 +111,34 @@ export const siteConfig: SiteConfigType = {
       },
       {
         name: "Popular TV Shows",
-        // @ts-expect-error: Property 'adult' is missing in type 'PopularTvShowResult' but required in type 'TV'.
+        // @ts-expect-error: PopularTvShowResult[] lacks `adult` required by TV (same mismatch tolerated in useFetchDiscoverTvShow)
         query: () => tmdb.tvShows.popular(),
         param: "popular",
       },
       {
         name: "On The Air TV Shows",
-        // @ts-expect-error: Property 'adult' is missing in type 'OnTheAirResult' but required in type 'TV'.
+        // @ts-expect-error: OnTheAirResult[] lacks `adult` required by TV (same mismatch tolerated in useFetchDiscoverTvShow)
         query: () => tmdb.tvShows.onTheAir(),
         param: "onTheAir",
       },
       {
         name: "Top Rated TV Shows",
-        // @ts-expect-error: Property 'adult' is missing in type 'TopRatedTvShowResult' but required in type 'TV'.
+        // @ts-expect-error: TopRatedTvShowResult[] lacks `adult` required by TV (same mismatch tolerated in useFetchDiscoverTvShow)
         query: () => tmdb.tvShows.topRated(),
+        param: "topRated",
+      },
+    ],
+    anime: [
+      {
+        name: "Top Rated Anime",
+        // TMDB has no anime endpoint: anime = discover/tv, Animation (16) + original_language=ja
+        query: () =>
+          tmdb.discover.tvShow({
+            with_genres: "16",
+            with_original_language: "ja",
+            sort_by: "vote_average.desc",
+            "vote_count.gte": 100,
+          }),
         param: "topRated",
       },
     ],

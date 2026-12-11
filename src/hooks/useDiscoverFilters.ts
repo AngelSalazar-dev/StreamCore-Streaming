@@ -1,15 +1,15 @@
 import { queryClient as q } from "@/app/providers";
 import { siteConfig } from "@/config/site";
-import { DISCOVER_MOVIES_VALID_QUERY_TYPES, DISCOVER_TVS_VALID_QUERY_TYPES } from "@/types/movie";
+import { DISCOVER_MOVIES_VALID_QUERY_TYPES, DISCOVER_TVS_VALID_QUERY_TYPES, DISCOVER_ANIME_VALID_QUERY_TYPES } from "@/types/movie";
 import { parseAsSet } from "@/utils/parsers";
 import { useQueryState, parseAsStringLiteral } from "nuqs";
 import { useCallback, useMemo, useEffect } from "react";
 
-const VALID_CONTENT_TYPES = ["movie", "tv"] as const;
+const VALID_CONTENT_TYPES = ["movie", "tv", "anime"] as const;
 const DEFAULT_QUERY_TYPE = "discover";
 
 const useDiscoverFilters = () => {
-  const { movies, tvShows } = siteConfig.queryLists;
+  const { movies, tvShows, anime } = siteConfig.queryLists;
 
   const [genres, setGenres] = useQueryState("genres", parseAsSet.withDefault(new Set([])));
   const [queryType, setQueryType] = useQueryState(
@@ -17,6 +17,7 @@ const useDiscoverFilters = () => {
     parseAsStringLiteral([
       ...DISCOVER_MOVIES_VALID_QUERY_TYPES,
       ...DISCOVER_TVS_VALID_QUERY_TYPES,
+      ...DISCOVER_ANIME_VALID_QUERY_TYPES,
     ]).withDefault(DEFAULT_QUERY_TYPE),
   );
   const [content, setContent] = useQueryState(
@@ -27,19 +28,16 @@ const useDiscoverFilters = () => {
   const types = useMemo(
     () => [
       { name: "Discover", key: DEFAULT_QUERY_TYPE },
-      ...(content === "movie" ? movies : tvShows).map(({ name, param }) => ({
-        name: name.replace(/(Movies|TV Shows)/g, "").trim(),
+      ...(content === "movie" ? movies : content === "tv" ? tvShows : anime).map(({ name, param }) => ({
+        name: name.replace(/(Movies|TV Shows|Anime)$/g, "").trim(),
         key: param,
       })),
     ],
-    [content, movies, tvShows],
+    [content, movies, tvShows, anime],
   );
 
   const genresString = useMemo(
-    () =>
-      Array.from(genres)
-        .filter((genre) => genre !== "")
-        .join(","),
+    () => Array.from(genres).filter((genre) => genre !== "").join(","),
     [genres],
   );
 
@@ -49,7 +47,7 @@ const useDiscoverFilters = () => {
   }, [setGenres, setQueryType]);
 
   const clearQueries = useCallback(() => {
-    const queryKeys = ["discover-movies", "discover-tv-shows"];
+    const queryKeys = ["discover-movies", "discover-tv-shows", "discover-anime"];
     queryKeys.forEach((key) => {
       if (!q.isFetching({ queryKey: [key] })) {
         q.removeQueries({ queryKey: [key] });

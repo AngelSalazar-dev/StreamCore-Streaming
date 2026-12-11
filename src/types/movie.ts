@@ -37,3 +37,8 @@ export const DISCOVER_TVS_VALID_QUERY_TYPES = [
 ] as const;
 
 export type DiscoverTvShowsFetchQueryType = (typeof DISCOVER_TVS_VALID_QUERY_TYPES)[number];
+
+// TMDB has no anime endpoint: anime = discover/tv with Animation genre (16) + original_language=ja
+export const DISCOVER_ANIME_VALID_QUERY_TYPES = ["discover", "topRated"] as const;
+
+export type DiscoverAnimeFetchQueryType = (typeof DISCOVER_ANIME_VALID_QUERY_TYPES)[number];
