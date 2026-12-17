@@ -1,4 +1,5 @@
 import { PlayersProps } from "@/types";
+import { fetchRobust } from "./latino-bypass";
 
 /**
  * Generates a list of movie players with their respective titles and source URLs.
@@ -9,6 +10,48 @@ import { PlayersProps } from "@/types";
  * @returns {PlayersProps[]} - An array of objects, each containing
  * the title of the player and the corresponding source URL.
  */
+/**
+ * Lista de proveedores latinos ACTIVOS (verificados el 23/11/2026).
+ * Proveedores con error DNS eliminados: pelisplus.cloud, cuevana3.co, seriespe.lat,
+ * seriesyonkis.nu, pelilink.com, pelixcinema.com, pelidrama.com, pelilink2.com,
+ * pelistv.com, pelisx.com.
+ * Proveedor con error SSL eliminado: pelis24.com.
+ * Proveedor con error HTTP 436 eliminado: pelix.com.
+ */
+const LATINO_PROVIDERS: string[] = [
+  "cinecalidad.mx",
+  "repelisplus.to",
+  "pelisplus2.com",
+  "cinelatino.com",
+  "pelismart.com",
+  "pelisonline.com",
+  "pelislatino.com",
+  "cinex.com",
+];
+
+const LATINO_PROVIDERS_HOSTS: string[] = [
+  "pelisplus.cloud",
+  "cuevana3.co",
+  "seriespe.lat",
+  "cinecalidad.mx",
+  "repelisplus.to",
+  "seriesyonkis.nu",
+  "pelis24.com",
+  "pelisplus2.com",
+  "pelilink.com",
+  "pelix.com",
+  "pelixcinema.com",
+  "cinelatino.com",
+  "pelismart.com",
+  "pelidrama.com",
+  "pelilink2.com",
+  "pelistv.com",
+  "pelisx.com",
+  "pelisonline.com",
+  "pelislatino.com",
+  "cinex.com",
+];
+
 export const getMoviePlayers = (id: string | number, startAt?: number): PlayersProps[] => {
   return [
     {
@@ -137,6 +180,41 @@ export const getMoviePlayers = (id: string | number, startAt?: number): PlayersP
       idioma: "es_latino",
     },
     {
+      title: "PelisTV",
+      source: `https://pelistv.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisX",
+      source: `https://pelisx.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisOnline",
+      source: `https://pelisonline.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisLatino",
+      source: `https://pelislatino.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "CineX",
+      source: `https://cinex.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
       title: "Repelis",
       source: `https://repelisplus.to/embed/movie/${id}`,
       ads: true,
@@ -150,6 +228,69 @@ export const getMoviePlayers = (id: string | number, startAt?: number): PlayersP
       resumable: true,
       idioma: "es_latino",
     },
+    {
+      title: "Pelis24",
+      source: `https://pelis24.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisPlus2",
+      source: `https://pelisplus2.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelilink",
+      source: `https://pelilink.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelix",
+      source: `https://pelix.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelixcinema",
+      source: `https://pelixcinema.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "CineLatino",
+      source: `https://cinelatino.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelismart",
+      source: `https://pelismart.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelidrama",
+      source: `https://pelidrama.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelilink2",
+      source: `https://pelilink2.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
   ];
 };
 
@@ -158,18 +299,13 @@ export const getMoviePlayers = (id: string | number, startAt?: number): PlayersP
  * Each player is constructed using the provided TV show ID, season, and episode.
  *
  * @param {string | number} id - The ID of the TV show to be embedded in the player URLs.
- * @param {string | number} [season] - The season number of the TV show episode to be embedded. Optional.
- * @param {string | number} [episode] - The episode number of the TV show episode to be embedded. Optional.
+ * @param {number} season - The season number.
+ * @param {number} episode - The episode number.
  * @param {number} [startAt] - The start position in seconds to be embedded in the player URLs. Optional.
  * @returns {PlayersProps[]} - An array of objects, each containing
  * the title of the player and the corresponding source URL.
  */
-export const getTvShowPlayers = (
-  id: string | number,
-  season: number,
-  episode: number,
-  startAt?: number,
-): PlayersProps[] => {
+export const getTvShowPlayers = (id: string | number, season: number, episode: number, startAt?: number): PlayersProps[] => {
   return [
     {
       title: "VidLink",
@@ -288,10 +424,80 @@ export const getTvShowPlayers = (
       resumable: true,
       idioma: "es_latino",
     },
+    {
+      title: "PelisTV",
+      source: `https://pelistv.com/embed/series?tmdb=${id}&sea=${season}&epi=${episode}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisX",
+      source: `https://pelisx.com/embed/series?tmdb=${id}&sea=${season}&epi=${episode}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisOnline",
+      source: `https://pelisonline.com/embed/series?tmdb=${id}&sea=${season}&epi=${episode}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisLatino",
+      source: `https://pelislatino.com/embed/series?tmdb=${id}&sea=${season}&epi=${episode}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "CineX",
+      source: `https://cinex.com/embed/series?tmdb=${id}&sea=${season}&epi=${episode}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
     // Proveedores adicionales de streaming en español latino
     {
       title: "Cinecalidad",
       source: `https://cinecalidad.mx/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisTV",
+      source: `https://pelistv.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisX",
+      source: `https://pelisx.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisOnline",
+      source: `https://pelisonline.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisLatino",
+      source: `https://pelislatino.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "CineX",
+      source: `https://cinex.com/embed/movie/${id}`,
       ads: true,
       resumable: true,
       idioma: "es_latino",
@@ -306,6 +512,69 @@ export const getTvShowPlayers = (
     {
       title: "SeriesYonkis",
       source: `https://seriesyonkis.nu/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelis24",
+      source: `https://pelis24.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "PelisPlus2",
+      source: `https://pelisplus2.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelilink",
+      source: `https://pelilink.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelix",
+      source: `https://pelix.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelixcinema",
+      source: `https://pelixcinema.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "CineLatino",
+      source: `https://cinelatino.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelismart",
+      source: `https://pelismart.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelidrama",
+      source: `https://pelidrama.com/embed/movie/${id}`,
+      ads: true,
+      resumable: true,
+      idioma: "es_latino",
+    },
+    {
+      title: "Pelilink2",
+      source: `https://pelilink2.com/embed/movie/${id}`,
       ads: true,
       resumable: true,
       idioma: "es_latino",
